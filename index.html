@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Financiamento Imobiliário - PRICE e SAC</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simulador de Financiamento Imobiliário</h1>
+            <p class="subtitle">Compare as tabelas PRICE e SAC para o seu financiamento</p>
+        </header>
+
+        <main>
+            <section class="card form-card">
+                <h2>Dados do Financiamento</h2>
+                <form id="financiamento-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="valor-imovel">Valor do imóvel (R$)</label>
+                            <input type="number" id="valor-imovel" min="0" step="1000" value="500000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="valor-entrada">Valor de entrada (R$)</label>
+                            <input type="number" id="valor-entrada" min="0" step="1000" value="100000" required>
+                            <small id="entrada-percentual" class="hint"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="juros-anual">Taxa de juros anual (%)</label>
+                            <input type="number" id="juros-anual" min="0" step="0.01" value="10" required>
+                            <small id="juros-mensal-info" class="hint"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prazo-anos">Prazo (anos)</label>
+                            <input type="number" id="prazo-anos" min="1" max="35" step="1" value="30" required>
+                            <small id="prazo-meses-info" class="hint"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sistema">Sistema de amortização</label>
+                            <select id="sistema">
+                                <option value="ambos">Comparar PRICE e SAC</option>
+                                <option value="price">Tabela PRICE</option>
+                                <option value="sac">Tabela SAC</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="seguro-mensal">Seguro mensal (R$, opcional)</label>
+                            <input type="number" id="seguro-mensal" min="0" step="0.01" value="0">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Calcular</button>
+                        <button type="reset" class="btn btn-secondary">Limpar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="resultado" class="resultado oculto">
+                <div id="resumo-comparativo" class="card oculto">
+                    <h2>Resumo comparativo</h2>
+                    <div class="comparativo-grid" id="comparativo-grid"></div>
+                </div>
+
+                <div id="resultado-price" class="card sistema-card oculto">
+                    <h2>Tabela PRICE</h2>
+                    <div class="resumo-sistema" id="resumo-price"></div>
+                    <details>
+                        <summary>Ver tabela de parcelas</summary>
+                        <div class="table-wrapper">
+                            <table id="tabela-price">
+                                <thead>
+                                    <tr>
+                                        <th>Mês</th>
+                                        <th>Parcela</th>
+                                        <th>Juros</th>
+                                        <th>Amortização</th>
+                                        <th>Saldo devedor</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="resultado-sac" class="card sistema-card oculto">
+                    <h2>Tabela SAC</h2>
+                    <div class="resumo-sistema" id="resumo-sac"></div>
+                    <details>
+                        <summary>Ver tabela de parcelas</summary>
+                        <div class="table-wrapper">
+                            <table id="tabela-sac">
+                                <thead>
+                                    <tr>
+                                        <th>Mês</th>
+                                        <th>Parcela</th>
+                                        <th>Juros</th>
+                                        <th>Amortização</th>
+                                        <th>Saldo devedor</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </details>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Os valores são apenas estimativas. Consulte sua instituição financeira para uma simulação oficial.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
